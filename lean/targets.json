@@ -24,6 +24,30 @@
           "value": "该尖锐上界约束每个有限单向循环的绕行电流第三阶标度累积量比值，并刻画逼近上界的慢跃迁情形。"
         }
       },
+      "review": {
+        "boundary_cases": "N=2 is included, with one successor in each direction between its two states. At a→0⁺ the positive exceptional rate tends to zero and the skewness tends to the unattained endpoint.",
+        "correspondence": {
+          "conclusion": "Every admissible skewness is strictly below 1, the exact supremum is 1 and the normalized one-exceptional-rate family has right-hand limit 1.",
+          "correspondence": "Fin N indexes the successor rates of Eq. (75). IsLUB expresses the upper endpoint shown with a→0 in Eq. (76). The exceptionalRates function resets the common rate to 1 using the scale invariance of S.",
+          "definitions": "S is the third scaled winding-current cumulant divided by the first. From (A.1), (A.3), (A.7)–(A.9), it is the stated inverse-rate expression.",
+          "hypotheses": "For every fixed natural N≥2, all clockwise successor steps have a positive real rate. The parameter of the exceptional family approaches 0 through positive values.",
+          "reviewer": "site-review-IR7ENJStIk57E5mCErmoi5G8VZeR1Uap4xFoAz74-Pw",
+          "scope": "This is the unidirectional skewness upper endpoint in the second line of Eq. (76). The source treats the global extremal shape numerically and gives the analytical limiting value within that family.",
+          "source_statement": "Krzysztof Ptaszyński, arXiv:2204.08421v4, §III E 1, p. 8, Eq. (76), second line, with the optimization status and the exceptional-family calculation in the Appendix, pp. 15–16."
+        },
+        "dependencies": "The target uses Mathlib real arithmetic, finite sums, IsLUB and topology. The proof uses the normalization lemmas in pinned TrureTuring and derives the upper endpoint locally.",
+        "domains": "Finite natural cycle sizes N≥2, strictly positive real clockwise rate vectors, and real skewness values.",
+        "evidence": {
+          "audit_sha256": "2ccbdc9c46961b6586f6735af2a04ddba4a42fda5b1e3d58b5fcbf63e80da384",
+          "owner_pull_request": 1,
+          "proposal_sha256": "eaa77123c5f116689faa10f38dec8b45f9387dc3fbfcce091296fb0e00185e48"
+        },
+        "nonvacuity": "There is an all-ones vector at every size, and every positive parameter gives an admissible vector for the limiting family.",
+        "preparer": "site-publication-27572948ee23dc4659b871fdc720aaf73e861515",
+        "reviewer": "site-review-IR7ENJStIk57E5mCErmoi5G8VZeR1Uap4xFoAz74-Pw",
+        "source_sha256": "a438212431bc2b43a63c8e1c3443852f5545077397e80135cf89e2ec8568203c",
+        "target_digest": "1316e17dff056983064b60f524932c414fe054c6633d8e2ff18ed478640e5f86"
+      },
       "source": {
         "authors": [
           "Krzysztof Ptaszyński"
@@ -34,7 +58,7 @@
         "revision": "27572948ee23dc4659b871fdc720aaf73e861515",
         "sha256": "a438212431bc2b43a63c8e1c3443852f5545077397e80135cf89e2ec8568203c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1316e17dff056983064b60f524932c414fe054c6633d8e2ff18ed478640e5f86"
     }
   }

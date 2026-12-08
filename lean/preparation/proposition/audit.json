@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At N=2 the successor steps are 1→2 and 2→1. A zero successor rate would break the cycle.",
+      "clause": "positive-clockwise-rates",
+      "conclusion": "The formal rate space agrees with the positive unidirectional rate space used in the source optimization.",
+      "definitions": "Each coordinate represents the rate of the successor step leaving its indexed state, with wraparound from the last state to the first.",
+      "dependencies": "Finite indexing and the real order are supplied by the frozen Mathlib imports.",
+      "hypotheses": "Every successor step has a finite strictly positive real rate. The winding orientation is the clockwise orientation of Eq. (75).",
+      "nonvacuity": "The all-ones vector is permitted for each N≥2.",
+      "quantifiers": "For each fixed finite natural N at least 2, the universal bound ranges over every vector indexed by Fin N.",
+      "scope_and_credit": "Ptaszyński, arXiv:2204.08421v4, Eq. (75), p. 7, and §III E 1, p. 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The arithmetic definition is total in Lean. Its current interpretation is used on the positive-rate domain of the target.",
+      "clause": "normalized-current-skewness",
+      "conclusion": "Substitution yields S=3R₂²/R₁⁴−2R₃/R₁³, exactly the frozen definition.",
+      "definitions": "Eq. (3) gives S=c₃/c₁. Appendix (A.1) and (A.3) give c₁=1/κ₁ and c₃=3κ₂²/κ₁⁵−κ₃/κ₁⁴. Equations (A.7)–(A.9) give κ₁=R₁, κ₂=R₂ and κ₃=2R₃.",
+      "dependencies": "The frozen target uses Mathlib finite real sums. Its skewness definition is definitionally equal to the pinned upstream skewness.",
+      "hypotheses": "For N≥2 and k_i>0, the inverse rates and R₁ are positive.",
+      "nonvacuity": "For uniform positive rates, S=1/N², providing a valid evaluation for every admissible N.",
+      "quantifiers": "The finite sum ranges over all clockwise successor steps. The formula is evaluated on positive rates wherever the target asserts it.",
+      "scope_and_credit": "The cumulant and renewal formulas are presented by Ptaszyński in Eq. (3) and Appendix Eqs. (A.1), (A.3), (A.7)–(A.9).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Strictness includes N=2. The value 1 belongs to the limit discussed in Eq. (76).",
+      "clause": "strict-upper-bound",
+      "conclusion": "By Cauchy–Schwarz, (Σp_i²)²≤Σp_i³. Hence S≤Σp_i³<1.",
+      "definitions": "Writing p_i=k_i⁻¹/R₁ gives Σp_i=1 and S=3(Σp_i²)²−2Σp_i³.",
+      "dependencies": "The local Lean proof uses normalized_simplex and skewness_normalized from UnicyclicSkewnessMinimum at 83f09341cbb0bcc9a12ebf34cc5329ef751faf20.",
+      "hypotheses": "At least two coordinates have positive normalized weight, so each p_i is strictly between 0 and 1.",
+      "nonvacuity": "Uniform rates are admissible and give 1/N²<1.",
+      "quantifiers": "All positive finite rate vectors at each fixed N≥2.",
+      "scope_and_credit": "Eq. (76), second line, gives the upper endpoint. The Appendix describes the optimization over all rates as a numerical conjecture; the submitted Lean solution proves the strict bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Eq. (76) pairs max(S)=1 with a→0. The positive rate space approaches 1 while all its values are strictly smaller.",
+      "clause": "least-upper-bound",
+      "conclusion": "The family limit forces every upper bound to be at least 1, and the pointwise bound gives that 1 is an upper bound.",
+      "definitions": "IsLUB expresses both the upper-bound property and leastness among real upper bounds.",
+      "dependencies": "The proof uses the strict-bound and right-limit lemmas and Mathlib le_of_tendsto.",
+      "hypotheses": "The bound is applied to each admissible vector. Every member of the exceptional family with a>0 is also admissible.",
+      "nonvacuity": "The all-ones vector belongs to the domain and the exceptional family has arbitrary small positive parameters.",
+      "quantifiers": "For each fixed N≥2, the value set uses all and only the skewnesses attained by some strictly positive rate vector of that size.",
+      "scope_and_credit": "Ptaszyński states the endpoint in v4 Eq. (76), second line, and Eq. (21). The local Lean proof establishes leastness at every fixed N.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The approach filter is the right neighborhood of 0. Zero itself is outside the admissible rate domain.",
+      "clause": "exceptional-rate-right-limit",
+      "conclusion": "With m=N−1 the family expression is 3(1+ma²)²/(1+ma)⁴−2(1+ma³)/(1+ma)³. This expression is continuous at zero and takes value 1.",
+      "definitions": "The coordinate with Fin index 0 is the physical step 1→2 and has rate a. The other N−1 rate coordinates are 1.",
+      "dependencies": "The solution uses the frozen exceptionalRates definition, finite-sum splitting and continuity of the rational expression at zero.",
+      "hypotheses": "A common positive rate k cancels from the dimensionless skewness, so k₂₁=ak and all other rates k can be normalized to (a,1,…,1).",
+      "nonvacuity": "For instance a=1/j for positive integers j gives positive rate vectors at all sizes and approaches zero.",
+      "quantifiers": "For every fixed N≥2, a varies through positive real numbers tending down to zero.",
+      "scope_and_credit": "The rate family and its upper-endpoint limit appear in Ptaszyński’s Appendix Eqs. (A.11)–(A.15), pp. 15–16.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "eaa77123c5f116689faa10f38dec8b45f9387dc3fbfcce091296fb0e00185e48",
+  "repository": "lean4human/L4H-20261208-080150-6179-PtaszynskiUnidirectionalSkewnessUpperEndpoint",
+  "reviewer_operation": "site-review-IR7ENJStIk57E5mCErmoi5G8VZeR1Uap4xFoAz74-Pw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript, English and Chinese published content, and the Lean target agree on the clockwise positive-rate domain, the cumulant ratio, the bound at every fixed N≥2 and the limiting family. The original single-author paper is arXiv:2204.08421v4 (2022), DOI 10.1103/PhysRevE.106.024119. Equation (75) fixes the allowed steps, Eq. (3) and Appendix (A.1), (A.3), (A.7)–(A.9) determine the formula, and Eq. (76), second line, together with Appendix (A.11)–(A.15), gives the endpoint and the positive side of approach. The Appendix describes the claim about extrema over all rate vectors as numerically conjectured and derives the limit within the proposed family. The independent Lean replay checked the complete strict-bound, least-upper-bound and limit statement against the frozen target. The separate minimum in Eq. (76), first line, concerns an attained lower endpoint.",
+  "source_digest": "a438212431bc2b43a63c8e1c3443852f5545077397e80135cf89e2ec8568203c",
+  "target_id": "proposition"
+}

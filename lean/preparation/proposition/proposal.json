@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix a finite integer $N\\ge 2$. For the positive clockwise rates $k=(k_1,\\ldots,k_N)$ of a unidirectional $N$-state Markov cycle, define",
+      "id": "positive-clockwise-rates",
+      "lean_fragment": "∀ N : ℕ, 2 ≤ N →\n    (∀ k : Fin N → ℝ, (∀ i, 0 < k i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$R_j(k)=\\sum_{i=1}^{N}k_i^{-j},\\qquad",
+      "id": "normalized-current-skewness",
+      "lean_fragment": "∑ i, (k i)⁻¹ ^ j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $S(k)<1$ for every such rate vector",
+      "id": "strict-upper-bound",
+      "lean_fragment": "PtaszynskiSkewnessUpper.skewness k < 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the supremum over these vectors is $1$ for every fixed $N$",
+      "id": "least-upper-bound",
+      "lean_fragment": "IsLUB {s : ℝ | ∃ k : Fin N → ℝ, (∀ i, 0 < k i) ∧\n      s = PtaszynskiSkewnessUpper.skewness k} 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lim_{a\\to0^+}S(a,1,\\ldots,1)=1.$$",
+      "id": "exceptional-rate-right-limit",
+      "lean_fragment": "Filter.Tendsto\n      (fun a => PtaszynskiSkewnessUpper.skewness\n        (PtaszynskiSkewnessUpper.exceptionalRates N a))\n      (𝓝[>] (0 : ℝ)) (𝓝 (1 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-27572948ee23dc4659b871fdc720aaf73e861515",
+  "reading": {
+    "en": {
+      "contribution": "For each fixed finite cycle size N≥2, the Lean proposition states strict skewness below 1 at every positive rate vector, least upper bound 1 over those vectors, and convergence to 1 in the one-exceptional-rate family.",
+      "credit": "Krzysztof Ptaszyński stated the endpoint in arXiv:2204.08421v4 (2022) and obtained the family limit. The accompanying Lean proof establishes the full upper endpoint using normalization lemmas from the pinned TrureTuring module and a Cauchy–Schwarz bound.",
+      "motivation": "Equation (76) gives 1 as the upper endpoint of winding-current skewness for a unidirectional cycle and ties it to a single slow transition.",
+      "statement": "Fix a finite integer $N\\ge 2$. For the positive clockwise rates $k=(k_1,\\ldots,k_N)$ of a unidirectional $N$-state Markov cycle, define\n$$R_j(k)=\\sum_{i=1}^{N}k_i^{-j},\\qquad\nS(k)=\\frac{3R_2(k)^2}{R_1(k)^4}-\\frac{2R_3(k)}{R_1(k)^3}.$$\nProve that $S(k)<1$ for every such rate vector and that the supremum over these vectors is $1$ for every fixed $N$. Show that the one-exceptional-rate family in Eq. (76) approaches this endpoint, with the common rate scaled to $1$ and $a>0$.\n$$\\lim_{a\\to0^+}S(a,1,\\ldots,1)=1.$$",
+      "title": "Ptaszyński’s sharp upper endpoint for winding-current skewness in a unidirectional cycle"
+    },
+    "zh": {
+      "contribution": "对每个固定的有限状态数 N≥2，Lean 命题断言所有正速率向量的偏度严格小于 1、这些偏度值的上确界为 1，以及单例外速率族的偏度趋于 1。",
+      "credit": "Krzysztof Ptaszyński 在 arXiv:2204.08421v4（2022）中提出此上端点，并给出该速率族的极限。随附的 Lean 解答借助固定版本 TrureTuring 的归一化引理和柯西–施瓦茨不等式证明完整命题。",
+      "motivation": "式 (76) 将 1 列为单向循环绕行电流偏度的上端点，并指出单个慢跃迁可以逼近它。",
+      "statement": "固定有限整数 $N\\ge 2$。设 $k=(k_1,\\ldots,k_N)$ 为单向 $N$ 状态马尔可夫循环的正顺时针跃迁速率向量。定义\n$$R_j(k)=\\sum_{i=1}^{N}k_i^{-j},\\qquad\nS(k)=\\frac{3R_2(k)^2}{R_1(k)^4}-\\frac{2R_3(k)}{R_1(k)^3}.$$\n证明每个这样的速率向量都满足 $S(k)<1$，且对每个固定的 $N$，这些偏度值的上确界为 $1$。证明式 (76) 中仅有一个例外速率的族逼近此上端点，其中公共速率归一化为 $1$，且 $a>0$。\n$$\\lim_{a\\to0^+}S(a,1,\\ldots,1)=1.$$",
+      "title": "Ptaszyński 单向单循环绕行电流偏度的精确上端点"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-080150-6179-PtaszynskiUnidirectionalSkewnessUpperEndpoint",
+  "review_scope": {
+    "boundary_cases": "N=2 is included, with one successor in each direction between its two states. At a→0⁺ the positive exceptional rate tends to zero and the skewness tends to the unattained endpoint.",
+    "correspondence": {
+      "conclusion": "Every admissible skewness is strictly below 1, the exact supremum is 1 and the normalized one-exceptional-rate family has right-hand limit 1.",
+      "correspondence": "Fin N indexes the successor rates of Eq. (75). IsLUB expresses the upper endpoint shown with a→0 in Eq. (76). The exceptionalRates function resets the common rate to 1 using the scale invariance of S.",
+      "definitions": "S is the third scaled winding-current cumulant divided by the first. From (A.1), (A.3), (A.7)–(A.9), it is the stated inverse-rate expression.",
+      "hypotheses": "For every fixed natural N≥2, all clockwise successor steps have a positive real rate. The parameter of the exceptional family approaches 0 through positive values.",
+      "reviewer": "site-review-IR7ENJStIk57E5mCErmoi5G8VZeR1Uap4xFoAz74-Pw",
+      "scope": "This is the unidirectional skewness upper endpoint in the second line of Eq. (76). The source treats the global extremal shape numerically and gives the analytical limiting value within that family.",
+      "source_statement": "Krzysztof Ptaszyński, arXiv:2204.08421v4, §III E 1, p. 8, Eq. (76), second line, with the optimization status and the exceptional-family calculation in the Appendix, pp. 15–16."
+    },
+    "dependencies": "The target uses Mathlib real arithmetic, finite sums, IsLUB and topology. The proof uses the normalization lemmas in pinned TrureTuring and derives the upper endpoint locally.",
+    "domains": "Finite natural cycle sizes N≥2, strictly positive real clockwise rate vectors, and real skewness values.",
+    "nonvacuity": "There is an all-ones vector at every size, and every positive parameter gives an admissible vector for the limiting family.",
+    "preparer": "site-publication-27572948ee23dc4659b871fdc720aaf73e861515",
+    "reviewer": "site-review-IR7ENJStIk57E5mCErmoi5G8VZeR1Uap4xFoAz74-Pw",
+    "source_sha256": "a438212431bc2b43a63c8e1c3443852f5545077397e80135cf89e2ec8568203c",
+    "target_digest": "1316e17dff056983064b60f524932c414fe054c6633d8e2ff18ed478640e5f86"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Krzysztof Ptaszyński"
+    ],
+    "locator": "§III E 1, p. 8, Eq. (76), second line. Appendix, pp. 15–16, numerical conjecture paragraph and the discussion following Eq. (A.15).",
+    "path": "README.md",
+    "prior_credit": "Ptaszyński gave the scaled current-cumulant definition, the renewal formulas and the analytic limiting value 1 in the one-exceptional-rate family. The Appendix describes the assertion about extremizers over all rate vectors as numerically conjectured. TrureTuring at 83f09341cbb0bcc9a12ebf34cc5329ef751faf20 supplies the skewness definition and normalization lemmas in UnicyclicSkewnessMinimum. The local Lean proof applies Cauchy–Schwarz to obtain the strict bound and uses the one-exceptional-rate limit to certify the least upper bound.",
+    "revision": "27572948ee23dc4659b871fdc720aaf73e861515",
+    "sha256": "a438212431bc2b43a63c8e1c3443852f5545077397e80135cf89e2ec8568203c"
+  },
+  "source_digest": "a438212431bc2b43a63c8e1c3443852f5545077397e80135cf89e2ec8568203c",
+  "sources": {
+    "README.md": {
+      "sha256": "a438212431bc2b43a63c8e1c3443852f5545077397e80135cf89e2ec8568203c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.Topology.Order.IsLUB\nimport Mathlib.Algebra.BigOperators.Fin\n\nopen scoped BigOperators Topology\n\n/-- Power sums of inverse clockwise transition rates. -/\nnoncomputable def PtaszynskiSkewnessUpper.inverseRateSum {N : ℕ}\n    (k : Fin N → ℝ) (j : ℕ) : ℝ :=\n  ∑ i, (k i)⁻¹ ^ j\n\n/-- The third scaled winding-current cumulant divided by the first. -/\nnoncomputable def PtaszynskiSkewnessUpper.skewness {N : ℕ} (k : Fin N → ℝ) : ℝ :=\n  3 * PtaszynskiSkewnessUpper.inverseRateSum k 2 ^ 2 /\n      PtaszynskiSkewnessUpper.inverseRateSum k 1 ^ 4 -\n    2 * PtaszynskiSkewnessUpper.inverseRateSum k 3 /\n      PtaszynskiSkewnessUpper.inverseRateSum k 1 ^ 3\n\n/-- The one-exceptional-rate family with common rate one. -/\ndef PtaszynskiSkewnessUpper.exceptionalRates (N : ℕ) (a : ℝ) (i : Fin N) : ℝ :=\n  if i.val = 0 then a else 1\n\n/-- The upper endpoint in Eq. (76) for each fixed cycle size. -/\ndef wishpool_target_prop : Prop :=\n  ∀ N : ℕ, 2 ≤ N →\n    (∀ k : Fin N → ℝ, (∀ i, 0 < k i) → PtaszynskiSkewnessUpper.skewness k < 1) ∧\n    IsLUB {s : ℝ | ∃ k : Fin N → ℝ, (∀ i, 0 < k i) ∧\n      s = PtaszynskiSkewnessUpper.skewness k} 1 ∧\n    Filter.Tendsto\n      (fun a => PtaszynskiSkewnessUpper.skewness\n        (PtaszynskiSkewnessUpper.exceptionalRates N a))\n      (𝓝[>] (0 : ℝ)) (𝓝 (1 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "1316e17dff056983064b60f524932c414fe054c6633d8e2ff18ed478640e5f86"
+  },
+  "target_id": "proposition"
+}
