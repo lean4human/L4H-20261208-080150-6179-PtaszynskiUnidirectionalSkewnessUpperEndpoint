@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-080150-6179-PtaszynskiUnidirectionalSkewnessUpperEndpoint",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix a finite integer $N\\ge 2$. For the positive clockwise rates $k=(k_1,\\ldots,k_N)$ of a unidirectional $N$-state Markov cycle, define\n$$R_j(k)=\\sum_{i=1}^{N}k_i^{-j},\\qquad\nS(k)=\\frac{3R_2(k)^2}{R_1(k)^4}-\\frac{2R_3(k)}{R_1(k)^3}.$$\nProve that $S(k)<1$ for every such rate vector and that the supremum over these vectors is $1$ for every fixed $N$. Show that the one-exceptional-rate family in Eq. (76) approaches this endpoint, with the common rate scaled to $1$ and $a>0$.\n$$\\lim_{a\\to0^+}S(a,1,\\ldots,1)=1.$$",
+          "title": "Ptaszyński’s sharp upper endpoint for winding-current skewness in a unidirectional cycle",
+          "value": "The sharp bound limits the ratio of the third to the first scaled winding-current cumulant on every finite unidirectional cycle and identifies the slow-transition regime that approaches that bound."
+        },
+        "zh": {
+          "statement": "固定有限整数 $N\\ge 2$。设 $k=(k_1,\\ldots,k_N)$ 为单向 $N$ 状态马尔可夫循环的正顺时针跃迁速率向量。定义\n$$R_j(k)=\\sum_{i=1}^{N}k_i^{-j},\\qquad\nS(k)=\\frac{3R_2(k)^2}{R_1(k)^4}-\\frac{2R_3(k)}{R_1(k)^3}.$$\n证明每个这样的速率向量都满足 $S(k)<1$，且对每个固定的 $N$，这些偏度值的上确界为 $1$。证明式 (76) 中仅有一个例外速率的族逼近此上端点，其中公共速率归一化为 $1$，且 $a>0$。\n$$\\lim_{a\\to0^+}S(a,1,\\ldots,1)=1.$$",
+          "title": "Ptaszyński 单向单循环绕行电流偏度的精确上端点",
+          "value": "该尖锐上界约束每个有限单向循环的绕行电流第三阶标度累积量比值，并刻画逼近上界的慢跃迁情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Krzysztof Ptaszyński"
+        ],
+        "locator": "§III E 1, p. 8, Eq. (76), second line. Appendix, pp. 15–16, numerical conjecture paragraph and the discussion following Eq. (A.15).",
+        "path": "README.md",
+        "prior_credit": "Ptaszyński gave the scaled current-cumulant definition, the renewal formulas and the analytic limiting value 1 in the one-exceptional-rate family. The Appendix describes the assertion about extremizers over all rate vectors as numerically conjectured. TrureTuring at 83f09341cbb0bcc9a12ebf34cc5329ef751faf20 supplies the skewness definition and normalization lemmas in UnicyclicSkewnessMinimum. The local Lean proof applies Cauchy–Schwarz to obtain the strict bound and uses the one-exceptional-rate limit to certify the least upper bound.",
+        "revision": "27572948ee23dc4659b871fdc720aaf73e861515",
+        "sha256": "a438212431bc2b43a63c8e1c3443852f5545077397e80135cf89e2ec8568203c"
+      },
+      "state": "preparing",
+      "target_digest": "1316e17dff056983064b60f524932c414fe054c6633d8e2ff18ed478640e5f86"
+    }
+  }
 }
